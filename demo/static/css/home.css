@@ -1,0 +1,26 @@
+.section-top-images {
+    display: flex;
+}
+
+.section-top-image-box img {
+    max-width: 158px;
+}
+
+/*  */
+
+.left-1 { transform: rotate(15deg); margin-top: 45px; animation: float 1s ease-in-out infinite; }
+.left-2 { transform: rotate(10deg); animation: float 1s ease-in-out infinite; animation-delay: 0.15s; }
+.left-3 { transform: rotate(5deg); animation: float 1s ease-in-out infinite; animation-delay: 0.3s; }
+.middle { animation: float 1s ease-in-out infinite; animation-delay: 0.45s; }
+.right-3 { transform: rotate(-5deg); animation: float 1s ease-in-out infinite; animation-delay: 0.6s; }
+.right-2 { transform: rotate(-10deg); animation: float 1s ease-in-out infinite; animation-delay: 0.75s; }
+.right-1 { transform: rotate(-15deg); margin-top: 45px; animation: float 1s ease-in-out infinite; animation-delay: 0.9s; }
+
+@keyframes float {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -3px;
+    }
+}
