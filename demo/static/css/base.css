@@ -13,6 +13,11 @@
     --link-blue: #1c6cbc;
 }
 
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
 .full-box {
     width: 100%;
     height: 100vh;
@@ -20,38 +25,13 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+}
+
+.full-box * {
     padding: 0;
     margin: 0;
 }
 
 .blue {
     color: var(--blue);
-}
-
-header {
-    position: fixed;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    left: 50%;
-    top: 40px;
-    gap: 20px;
-    transform: translateX(-50%);
-    text-align: center;
-    width: 350px;
-    background: #eee;
-    border: 2px solid #e0e0e0;
-    padding: 30px;
-    border-radius: 20px;
-}
-
-a {
-    color: var(--link-blue);
-    text-decoration: none;
-}
-
-header nav {
-    display: flex;
-    gap: 30px;
 }
