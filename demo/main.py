@@ -1,9 +1,20 @@
 from flask import Flask,render_template,redirect,session,request
+from config import db
 from dotenv import load_dotenv
 from bp import dashboard_bp
+import os
+
+load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.environ['SECRET_KEY']
 app.register_blueprint(dashboard_bp, url_prefix='/dashboard')
+app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://digicom_user:new_password@localhost/digicom"
+db.init_app(app)
+
+with app.app_context():
+    db.drop_all()
+    db.create_all()
 
 @app.route('/')
 def index():

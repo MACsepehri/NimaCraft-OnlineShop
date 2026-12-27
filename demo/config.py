@@ -4,12 +4,14 @@ db = SQLAlchemy()
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String, nullable=False)
-    password = db.Column(db.String, unique=True)
-    is_admin = db.Column(db.String, nullable=False, default=0)
+    username = db.Column(db.String(200), nullable=False)
+    password = db.Column(db.String(255), nullable=False)
+    is_admin = db.Column(db.Boolean, nullable=False, default=False)
+    in_cart_products = db.Column(db.JSON, nullable=False, default=list)
+    bought_products = db.Column(db.JSON, nullable=False, default=list)
 
 class Product(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String)
+    name = db.Column(db.String(200), nullable=False)
     offer_count = db.Column(db.Integer, nullable=False, default=0)
     total = db.Column(db.Integer, nullable=False, default=1)
