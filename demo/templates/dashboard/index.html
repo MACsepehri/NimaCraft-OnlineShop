@@ -1,0 +1,64 @@
+{% extends "base/base.html" %}
+
+{% block title %}داشبورد{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="/static/css/dashboard/home.css">
+{% endblock %}
+
+{% block body %}
+    <div class="dashboard-wrapper">
+        <div class="user-card">
+            <div class="avatar">
+                {{ user.username[0] | upper }}
+            </div>
+            <div class="user-details">
+                <h2>{{ user.username }}</h2>
+                {% if user.is_admin %}
+                    <span class="badge">مدیر</span>
+                {% endif %}
+            </div>
+            {% if user.is_admin %}
+                <div class="admin-box">
+                    <p>خوش آمدید ادمین!</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="bi bi-bag-check"></i>
+                <div class="stat-value">{{ total_boughts }}</div>
+                <div class="stat-label">مجموع خریدها</div>
+            </div>
+            <div class="stat-card">
+                <i class="bi bi-cart3"></i>
+                <div class="stat-value">{{ in_cart_count }}</div>
+                <div class="stat-label">محصولات در سبد</div>
+            </div>
+            <div class="stat-card">
+                <i class="bi bi-tags"></i>
+                <div class="stat-value">{{ bought_kinds | length }}</div>
+                <div class="stat-label">نوع محصولات خریداری‌شده</div>
+            </div>
+        </div>
+
+        <div class="kinds-panel">
+            <h3>نوع محصولات خریداری‌شده</h3>
+            {% if bought_kinds %}
+                <div class="kinds-list">
+                    {% for name, count in bought_kinds.items() %}
+                        <div class="kind-item">
+                            <span class="kind-name">{{ name }}</span>
+                            <span class="kind-count">{{ count }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-data">هنوز خریدی ثبت نشده است.</p>
+            {% endif %}
+        </div><br>
+        <a href="/dashboard/create" class="max-width-link">افزودن محصول جدید</a><br>
+        <a href="/" class="max-width-link">بازگشت به صفحه اصلی</a>
+    </div>
+{% endblock %}

@@ -8,7 +8,19 @@ dashboard_bp = Blueprint('dashboard', __name__)
 def dashboard_index_page():
     if not session:
         return redirect('/dashboard/login')
-    return render_template('dashboard/index.html')
+    user = session.get('user', {})
+    bought_products = user.get('bought_products', []) or []
+    in_cart_products = user.get('in_cart_products', []) or []
+    total_boughts = len(bought_products)
+    bought_kinds = {}
+    for product in bought_products:
+        product_name = product.get('name', 'نامشخص') if isinstance(product, dict) else str(product)
+        bought_kinds[product_name] = bought_kinds.get(product_name, 0) + 1
+    return render_template('dashboard/index.html',
+                           user=user,
+                           total_boughts=total_boughts,
+                           bought_kinds=bought_kinds,
+                           in_cart_count=len(in_cart_products))
 
 @dashboard_bp.route('/login')
 def login():
