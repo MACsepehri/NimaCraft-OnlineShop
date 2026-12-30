@@ -13,5 +13,6 @@ class User(db.Model):
 class Product(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(200), nullable=False)
-    offer_count = db.Column(db.Integer, nullable=False, default=0)
-    total = db.Column(db.Integer, nullable=False, default=1)
+    desc = db.Column(db.String(200), nullable=False)
+    price = db.Column(db.String(200), nullable=False)
+    cover_file_path = db.Column(db.String(200), nullable=False)

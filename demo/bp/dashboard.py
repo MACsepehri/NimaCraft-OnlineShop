@@ -1,6 +1,6 @@
-from flask import Blueprint,session,redirect,render_template,request,flash
-from config import db,User
-import os
+from flask import Blueprint,session,redirect,render_template,request,flash,current_app
+from config import db,User,Product
+import os,random
 
 dashboard_bp = Blueprint('dashboard', __name__)
 
@@ -49,6 +49,29 @@ def login_complete():
     session['user'] = {'username':user.username,'password':user.password,'is_admin':user.is_admin,'in_cart_products':user.in_cart_products,'bought_products':user.bought_products}
     flash('با موفقیت حساب کاربری ساختید!','success')
     return redirect('/dashboard')
+
+@dashboard_bp.route('/create')
+def create_new_product():
+    return render_template('dashboard/create.html')
+
+@dashboard_bp.route('/create/complete', methods=['POST'])
+def complete_creating_new_product():
+    name = request.form.get('product_name','')
+    price = request.form.get('product_price','')
+    desc = request.form.get('product_desc','')
+    cover = request.files.get('cover')
+    filename = random.randint(1111111111,9999999999)
+    save_dir = os.path.join(current_app.static_folder, 'image', 'products')
+    os.makedirs(save_dir, exist_ok=True)
+    cover.save(os.path.join(save_dir, f'{filename}.png'))
+
+    product = Product(name=name,price=price,desc=desc,cover_file_path=f'/static/image/products/{filename}.png')
+    db.session.add(product)
+    db.session.commit()
+
+    flash('با موفقیت محصول اضافه شد.')
+
+    return redirect('/')
 
 @dashboard_bp.route('/cart')
 def cart():
