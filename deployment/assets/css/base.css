@@ -8,8 +8,18 @@
     transition: all 300ms ease-in-out;
 }
 
+:root {
+    --box-width: 1200px;
+}
+
 body {
-    background-color: #6fcfff;
+    background-image: url("/assets/image/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow: hidden;
 }
 
 .green {
@@ -63,7 +73,7 @@ body {
 
 header {
     display: flex;
-    width: 90%;
+    width: var(--box-width);
     padding: 10px;
     border-radius: 30px;
     background: white;
@@ -73,4 +83,62 @@ header {
 
 button {
     cursor: pointer;
+}
+
+/*  */
+
+.middle-box {
+    width: var(--box-width);
+    background: #c6ecff;
+    margin: auto;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 30px;
+}
+
+.middle-inner-box {
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.65), transparent 75%),
+        url("/assets/image/first-box-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 30px;
+    min-height: 35vh;
+    color: white;
+    margin-top: -35px;
+}
+
+.middle-inner-box > div {
+    transform: translate(30px,30px);
+}
+
+.middle-inner-box > div > h2 {
+    font-size: 50px;
+}
+
+.middle-inner-box > div > p {
+    text-align: left;
+}
+
+.middle-box-golden-button {
+    padding: 15px;
+    border-radius: 30px;
+    border: none;
+    background: #f7ff09;
+    padding-right: 20px;
+    padding-left: 20px;
+    font-weight: bolder;
+}
+
+.middle-box-blue-button {
+    padding: 15px;
+    border-radius: 30px;
+    border: 2px solid #009ddc;
+    background: linear-gradient(to right, #009bd9, #4accff);
+    color: white;
+    padding-right: 20px;
+    padding-left: 20px;
+    font-weight: bolder;
 }

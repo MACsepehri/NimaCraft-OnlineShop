@@ -25,6 +25,22 @@
             <button id="cart-button"><i class="bi bi-cart"></i></button>
         </div>
     </header>
+    
+    <!--  -->
+
+    <div class="middle-box">
+        <div class="middle-inner-box">
+            <div dir="ltr">
+                <h2><span class="green">Beta</span> Realm</h2>
+                <p dir="rtl">بهترین تجربه خرید در دنیای Minecraft</p>
+                <br>
+                <div>
+                    <button class="middle-box-golden-button"><i class="bi bi-cart"></i> مشاهده سبد خرید</button>
+                    <button class="middle-box-blue-button">مشاهده تمامی مصحولات</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
