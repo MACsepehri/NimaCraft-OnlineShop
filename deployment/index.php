@@ -42,5 +42,14 @@
         </div>
     </div>
 
+    <div class="down-box">
+        <div class="down-box-upper-line">
+            <h3><span id="down-box-upper-text"><img id="down-box-crown-image" src="/assets/image/crown.png" alt="crown-image"> مهم ترین محصولات</span></h3>
+            <div id="down-box-upper-line"></div>
+        </div><br>
+        <div>
+        </div>
+    </div>
+
 </body>
 </html>

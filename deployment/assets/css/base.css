@@ -142,3 +142,36 @@ button {
     padding-left: 20px;
     font-weight: bolder;
 }
+
+.down-box {
+    width: var(--box-width);
+    background: white;
+    margin: auto;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 30px;
+}
+
+#down-box-crown-image {
+    width: 32px;
+    margin-right: 10px;
+    transform: translateY(10px);
+}
+
+#down-box-upper-text {
+    display: block;
+    margin-top: -15px;
+}
+
+#down-box-upper-line {
+    width: 960px;
+    height: 1px;
+    border: none;
+    background: linear-gradient(to left, #00c133, #c1c1c1);
+    margin-top: 30px;
+}
+
+.down-box-upper-line {
+    display: flex;
+    gap: 30px;
+}
