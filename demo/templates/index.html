@@ -36,7 +36,19 @@
         </div>
     </div>
     <div class="full-box">
-        <h2>هرچی میخوای اینجا پیدا میکنی!</h2>
-        <div></div>
+        <h2>هرچی میخوای اینجا پیدا میکنی!</h2><br><br>
+        <div>
+            {% for p in product %}
+                <div class="product-box">
+                    <img src="{{ p.cover_file_path }}" alt="{{ p.name }}" class="product-image"><br>
+                    <p class="gray-label" style="margin-right: -145px;">نام محصول</p>
+                    <h3>{{ p.name }}</h3>
+                    <p class="gray-label" style="margin-right: -175px;">قیمت</p>
+                    <p>{{ p.price }}</p>
+                    <p class="gray-label" style="margin-right: -155px;">توضیحات</p>
+                    <pre>{{ p.desc }}</pre>
+                </div>
+            {% endfor %}
+        </div>
     </div>
 {% endblock %}

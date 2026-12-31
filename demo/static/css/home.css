@@ -26,3 +26,25 @@
 }
 
 /*  */
+
+
+
+.gray-label {
+    color: #828282;
+    font-size: 13px;
+}
+
+.product-image {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 20px;
+}
+
+.product-box {
+    width: 220px;
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #e0e0e0;
+    background: #eee;
+    text-align: center;
+}

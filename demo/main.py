@@ -1,5 +1,5 @@
 from flask import Flask,render_template,redirect,session,request
-from config import db
+from config import db,Product
 from dotenv import load_dotenv
 from bp import dashboard_bp
 import os
@@ -18,7 +18,9 @@ with app.app_context():
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    products = Product.query.all()
+    print(products)
+    return render_template('index.html',product=products)
 
 if __name__ == '__main__':
     app.run(debug=True)
