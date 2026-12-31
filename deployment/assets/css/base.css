@@ -1,0 +1,76 @@
+@font-face {
+    font-family: IranSans;
+    src: url("/assets/font/IRANSansXV.woff") format("woff");
+}
+
+* {
+    font-family: IranSans;
+    transition: all 300ms ease-in-out;
+}
+
+body {
+    background-color: #6fcfff;
+}
+
+.green {
+    color: #00dc3b;
+}
+
+#header-minecraft-logo {
+    max-width: 64px;
+    max-height: 64px;
+    margin-top: 10px;
+}
+
+.flex {
+    display: flex;
+}
+
+.header-button {
+    background: none;
+    border: none;
+    border-radius: 30px;
+}
+
+.active {
+    background: #00c133;
+    color: white;
+}
+
+.h-home-btn {
+    padding: 10px;
+    width: 70px;
+}
+
+#search-input {
+    padding: 10px;
+    border-radius: 30px;
+    border: none;
+    background: #efefef;
+    width: 230px;
+}
+
+#search-input:focus {
+    outline: none;
+}
+
+#cart-button {
+    border: none;
+    background: none;
+    font-size: 22px;
+    transform: translateY(3px);
+}
+
+header {
+    display: flex;
+    width: 90%;
+    padding: 10px;
+    border-radius: 30px;
+    background: white;
+    justify-content: space-between;
+    margin: auto;
+}
+
+button {
+    cursor: pointer;
+}
